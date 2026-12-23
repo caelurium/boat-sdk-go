@@ -22,22 +22,9 @@ jobs:
     if: needs.version.outputs.tag != ''
     permissions:
       contents: write
-    uses: ch55secake/conflux/.github/workflows/go.yml@b78e35e27eca1f937d1faac5d29946ae53476430
-    with:
-      binary: boat-sdk-go
-      package: .
-      tag: ${{ needs.version.outputs.tag }}
-      commit: ${{ github.sha }}
-      changelog: true
-  homebrew:
-    needs: publish
-    if: needs.publish.outputs.published == 'true'
-    permissions: {}
     runs-on: ubuntu-latest
     steps:
       - env:
-          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-        run: |
-          if [[ -n "$GH_TOKEN" ]]; then
-            gh workflow run update-boat-sdk-go.yml -R ch55secake/homebrew-tap
-          fi
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes
