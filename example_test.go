@@ -44,7 +44,7 @@ func signIn(ctx context.Context, clientID string, openBrowser func(string) error
 			http.Error(w, "Invalid callback", http.StatusBadRequest)
 			return
 		}
-		fmt.Fprintln(w, "Return to the app.")
+		_, _ = fmt.Fprintln(w, "Return to the app.")
 		done <- result{pair, err}
 	})
 	go func() {

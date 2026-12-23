@@ -44,7 +44,7 @@ func (t Transport) send(req *http.Request, out any, limit int64) error {
 		}
 		return errors.New("boat: transport failure")
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		e := &HTTPError{Status: resp.StatusCode, RequestID: resp.Header.Get("X-Request-ID"), RetryAfter: resp.Header.Get("Retry-After")}
 		var body struct {

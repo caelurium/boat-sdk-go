@@ -20,7 +20,7 @@ type mockHTTP http.HandlerFunc
 
 func (m mockHTTP) RoundTrip(r *http.Request) (*http.Response, error) {
 	if r.Body != nil {
-		defer r.Body.Close()
+		defer func() { _ = r.Body.Close() }()
 	}
 	w := httptest.NewRecorder()
 	m(w, r)
@@ -37,7 +37,7 @@ func discover(t *testing.T, next http.HandlerFunc) *OAuth {
 			t.Error("unexpected OAuth origin or credentials")
 		}
 		if r.Method == "GET" && r.URL.Path == "/.well-known/oauth-authorization-server" {
-			fmt.Fprint(w, metadata)
+			_, _ = fmt.Fprint(w, metadata)
 			return
 		}
 		if r.Method != "POST" || r.URL.RawQuery != "" || r.ParseForm() != nil || r.PostForm.Has("client_secret") {
@@ -61,7 +61,7 @@ func TestSignIn(t *testing.T) {
 			f.Get("redirect_uri") != redirect || f.Get("code") != "once" || len(f.Get("code_verifier")) < 43 || base64.RawURLEncoding.EncodeToString(hash[:]) != challenge {
 			t.Error("incorrect PKCE exchange")
 		}
-		fmt.Fprint(w, grant)
+		_, _ = fmt.Fprint(w, grant)
 	})
 	a, err := o.Begin(redirect, "sandbox.read", "exec", "sandbox.delete")
 	if err != nil {
@@ -103,7 +103,7 @@ func TestSignIn(t *testing.T) {
 
 func TestDiscoveryAndDenial(t *testing.T) {
 	for _, bad := range []string{strings.Replace(metadata, "boat.dev", "other.example", 1), strings.Replace(metadata, "boat.dev/token", "evil.example/token", 1)} {
-		_, err := Discover(t.Context(), "app", Transport{mockHTTP(func(w http.ResponseWriter, _ *http.Request) { fmt.Fprint(w, bad) })})
+		_, err := Discover(t.Context(), "app", Transport{mockHTTP(func(w http.ResponseWriter, _ *http.Request) { _, _ = fmt.Fprint(w, bad) })})
 		if !errors.Is(err, ErrInvalidResponse) {
 			t.Fatal("trusted foreign metadata")
 		}
@@ -135,7 +135,7 @@ func TestConcurrentRotation(t *testing.T) {
 				t.Error("wrong refresh form")
 			}
 			rotations.Add(1)
-			fmt.Fprint(w, grant)
+			_, _ = fmt.Fprint(w, grant)
 		case "/revoke":
 			if f.Get("token") != "new-refresh" {
 				t.Error("revoked stale credential")
@@ -177,10 +177,10 @@ func TestRotationFailures(t *testing.T) {
 		requests++
 		if r.PostForm.Get("refresh_token") == "invalid" {
 			w.WriteHeader(400)
-			fmt.Fprint(w, `{"error":"invalid_grant","error_description":"secret"}`)
+			_, _ = fmt.Fprint(w, `{"error":"invalid_grant","error_description":"secret"}`)
 			return
 		}
-		fmt.Fprint(w, grant)
+		_, _ = fmt.Fprint(w, grant)
 	})
 	s := o.NewSession(Tokens{RefreshToken: "invalid"}, nil)
 	for range 2 {
@@ -210,7 +210,7 @@ func TestRejectBrokenRotation(t *testing.T) {
 		strings.Replace(grant, "3600", "0", 1),
 	} {
 		o := discover(t, func(w http.ResponseWriter, _ *http.Request) {
-			fmt.Fprint(w, body)
+			_, _ = fmt.Fprint(w, body)
 		})
 		if _, err := o.Refresh(t.Context(), "old"); !errors.Is(err, ErrInvalidResponse) {
 			t.Fatal("accepted malformed token response", err)
@@ -226,7 +226,7 @@ func TestRevocationDuringRefresh(t *testing.T) {
 		case "/token":
 			close(started)
 			<-release
-			fmt.Fprint(w, grant)
+			_, _ = fmt.Fprint(w, grant)
 		case "/revoke":
 			if r.PostForm.Get("token") != "new-refresh" {
 				t.Error("revoked old token")

@@ -68,7 +68,7 @@ func randomString() string {
 func (o *OAuth) Begin(redirect string, scopes ...string) (*Authorization, error) {
 	u, err := url.Parse(redirect)
 	if err != nil || u.Hostname() == "" || u.User != nil || strings.Contains(redirect, "#") ||
-		!(u.Scheme == "https" || u.Scheme == "http" && u.Hostname() == "localhost") {
+		u.Scheme != "https" && (u.Scheme != "http" || u.Hostname() != "localhost") {
 		return nil, errors.New("boat: invalid redirect URI")
 	}
 	query, err := url.ParseQuery(u.RawQuery)

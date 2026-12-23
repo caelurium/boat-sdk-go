@@ -38,47 +38,47 @@ func TestLeaseLifecycle(t *testing.T) {
 			}
 			checkBody(`{"name":"lease","labels":{"nova-lease":"lease"},"ttlSeconds":120,"noEnv":true,"monitoring":false,"snapshots":false,"network":{"inbound":"boat-only","inboundAllow":["192.0.43.7"]}}`)
 			w.WriteHeader(202)
-			fmt.Fprint(w, `{"ok":true,"status":"provisioning","sandbox":{"id":"bx_23456789","state":"provisioning"}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"status":"provisioning","sandbox":{"id":"bx_23456789","state":"provisioning"}}`)
 		case "GET " + path:
 			gets++
 			if gets == 1 {
-				fmt.Fprint(w, `{"ok":true,"sandbox":{"id":"bx_23456789","state":"provisioning"}}`)
+				_, _ = fmt.Fprint(w, `{"ok":true,"sandbox":{"id":"bx_23456789","state":"provisioning"}}`)
 				return
 			}
-			fmt.Fprint(w, `{"ok":true,"sandbox":{"id":"bx_23456789","state":"ready","ip":"2001:db8::1","sshEndpoint":"192.0.2.1:22"}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"sandbox":{"id":"bx_23456789","state":"ready","ip":"2001:db8::1","sshEndpoint":"192.0.2.1:22"}}`)
 		case "GET /api/v1/sandboxes":
 			q := r.URL.Query()
 			if !slices.Equal(q["label"], []string{"nova-lease=lease", "other=a+b"}) || q.Get("state") != "ready,running" || q.Get("cursor") != "a/b+" || q.Get("limit") != "1" {
 				t.Fatal(q)
 			}
-			fmt.Fprint(w, `{"ok":true,"sandboxes":[{"id":"bx_23456789","labels":{"nova-lease":"lease"}}],"pageInfo":{"hasMore":true,"nextCursor":"more"}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"sandboxes":[{"id":"bx_23456789","labels":{"nova-lease":"lease"}}],"pageInfo":{"hasMore":true,"nextCursor":"more"}}`)
 		case "PATCH " + path:
 			checkBody(`{"extendOnly":true,"ttlSeconds":600}`)
-			fmt.Fprint(w, `{"ok":true,"sandbox":{"id":"bx_23456789","state":"running","ttlSeconds":600}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"sandbox":{"id":"bx_23456789","state":"running","ttlSeconds":600}}`)
 		case "POST " + path + "/commands":
 			checkBody(`{"command":"cat","stdin":"public key","timeoutSeconds":10}`)
-			fmt.Fprint(w, `{"ok":true,"type":"command.finished","success":false,"exitCode":1,"stdout":"key","stderr":"failed","timedOut":false}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"type":"command.finished","success":false,"exitCode":1,"stdout":"key","stderr":"failed","timedOut":false}`)
 		case "PUT " + path + "/network":
 			checkBody(`{"inbound":"boat-only","inboundAllow":["192.0.43.8"],"httpsAllow":[]}`)
-			fmt.Fprint(w, `{"ok":true,"network":{"status":"pending"}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"network":{"status":"pending"}}`)
 		case "GET " + path + "/network":
 			if r.URL.Query().Get("include") != "inboundAllow,httpsAllow" {
 				t.Fatal("missing include")
 			}
 			policies++
 			if policies == 1 {
-				fmt.Fprint(w, `{"ok":true,"network":{"status":"pending"}}`)
+				_, _ = fmt.Fprint(w, `{"ok":true,"network":{"status":"pending"}}`)
 				return
 			}
-			fmt.Fprint(w, `{"ok":true,"network":{"status":"enforced","inbound":"boat-only","inboundAllow":["192.0.43.8"]}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"network":{"status":"enforced","inbound":"boat-only","inboundAllow":["192.0.43.8"]}}`)
 		case "DELETE " + path:
 			if r.Header.Get("X-Ascii-Confirm-Delete") != id {
 				t.Fatal("missing confirmation")
 			}
 			w.WriteHeader(202)
-			fmt.Fprint(w, `{"ok":true,"operation":{"id":"bdop_123","status":"pending"}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"operation":{"id":"bdop_123","status":"pending"}}`)
 		case "GET /api/v1/deletion-operations/bdop_123":
-			fmt.Fprint(w, `{"ok":true,"operation":{"id":"bdop_123","status":"completed"}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"operation":{"id":"bdop_123","status":"completed"}}`)
 		default:
 			t.Fatal(r.Method, r.URL)
 		}
@@ -147,7 +147,7 @@ func TestAbsenceRequiresConfirmation(t *testing.T) {
 			w.Header().Set("Retry-After", "60")
 			w.Header().Set("Location", "https://elsewhere.example")
 			w.WriteHeader(tc.status)
-			fmt.Fprint(w, tc.body)
+			_, _ = fmt.Fprint(w, tc.body)
 		})}}
 		_, err := c.GetSandbox(t.Context(), "bx_23456789")
 		var e *HTTPError
@@ -163,12 +163,12 @@ func TestWaitFailures(t *testing.T) {
 	c := Client{Tokens: StaticToken("test"), Transport: Transport{mockHTTP(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/api/v1/sandboxes/bx_23456789":
-			fmt.Fprint(w, `{"ok":true,"sandbox":{"id":"bx_23456789","state":"cancelled"}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"sandbox":{"id":"bx_23456789","state":"cancelled"}}`)
 		case "/api/v1/sandboxes/bx_23456789/network":
 			cancel()
-			fmt.Fprint(w, `{"ok":true,"network":{"status":"pending"}}`)
+			_, _ = fmt.Fprint(w, `{"ok":true,"network":{"status":"pending"}}`)
 		case "/api/v1/sandboxes":
-			fmt.Fprint(w, `{"ok":true}`)
+			_, _ = fmt.Fprint(w, `{"ok":true}`)
 		default:
 			t.Fatal("unexpected path")
 		}
