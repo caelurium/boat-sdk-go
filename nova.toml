@@ -1,0 +1,6 @@
+[requirements]
+tools = ["go"]
+
+[[artifacts]]
+command = ["go", "build", "-o", "bin/boat-sdk-go", "."]
+paths = ["bin/boat-sdk-go"]

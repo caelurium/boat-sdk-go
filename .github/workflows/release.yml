@@ -1,0 +1,43 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+  version:
+    name: Conflux release PR
+    needs: check
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ch55secake/conflux/.github/workflows/propose.yml@b78e35e27eca1f937d1faac5d29946ae53476430
+    secrets:
+      token: ${{ secrets.CONFLUX_TOKEN }}
+  publish:
+    needs: version
+    if: needs.version.outputs.tag != ''
+    permissions:
+      contents: write
+    uses: ch55secake/conflux/.github/workflows/go.yml@b78e35e27eca1f937d1faac5d29946ae53476430
+    with:
+      binary: boat-sdk-go
+      package: .
+      tag: ${{ needs.version.outputs.tag }}
+      commit: ${{ github.sha }}
+      changelog: true
+  homebrew:
+    needs: publish
+    if: needs.publish.outputs.published == 'true'
+    permissions: {}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          if [[ -n "$GH_TOKEN" ]]; then
+            gh workflow run update-boat-sdk-go.yml -R ch55secake/homebrew-tap
+          fi

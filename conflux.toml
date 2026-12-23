@@ -1,0 +1,6 @@
+repository = "caelurium/boat-sdk-go"
+
+[artifacts]
+archive = "boat-sdk-go_{version}_{os}_{arch}.tar.gz"
+checksums = "checksums.txt"
+targets = ["darwin/amd64", "darwin/arm64", "linux/amd64", "linux/arm64"]
