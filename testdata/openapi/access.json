@@ -1,0 +1,131 @@
+{
+  "GetCallerAddress": [
+    {
+      "ok": true,
+      "type": "caller.address",
+      "address": "192.0.43.7"
+    }
+  ],
+  "Desktop": [
+    {
+      "ok": true,
+      "type": "desktop.url",
+      "success": true,
+      "desktopUrl": "https://sandbox-preview.example/vnc.html?_token=redacted",
+      "ip": "203.0.113.10",
+      "mode": "vnc"
+    },
+    {
+      "ok": true,
+      "type": "desktop.provisioning",
+      "provisioning": true,
+      "message": "Preparing VNC desktop…"
+    }
+  ],
+  "Browser": [
+    {
+      "ok": true,
+      "type": "browser.url",
+      "success": true,
+      "browserUrl": "https://sandbox-preview.example/stream?_token=redacted"
+    }
+  ],
+  "HostPort": [
+    {
+      "ok": true,
+      "type": "port.hosted",
+      "success": true,
+      "port": 3000,
+      "url": "https://swift-otter-9021-3000.on.boat.dev?_token=redacted",
+      "isProtected": true,
+      "access": "private"
+    }
+  ],
+  "ListHostedPorts": [
+    {
+      "ok": true,
+      "type": "port.list",
+      "ports": [
+        {
+          "port": 3000,
+          "url": "https://swift-otter-9021-3000.on.boat.dev?_token=redacted",
+          "isProtected": true,
+          "access": "private",
+          "localhost": false,
+          "title": "App preview",
+          "createdAt": "2026-12-01T10:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "UnhostPort": [
+    {
+      "ok": true,
+      "type": "port.unhosted",
+      "success": true,
+      "port": 3000
+    }
+  ],
+  "GetNetworkPolicy": [
+    {
+      "ok": true,
+      "type": "network.info",
+      "network": {
+        "mode": "allow",
+        "allow": [
+          "github.com",
+          "registry.npmjs.org"
+        ],
+        "inbound": "boat-only",
+        "inboundAllow": [
+          "192.0.43.7"
+        ],
+        "httpsAllow": [
+          "192.0.43.8"
+        ],
+        "status": "enforced",
+        "updatedAt": "2026-11-23T12:00:00Z"
+      }
+    }
+  ],
+  "SetNetworkPolicy": [
+    {
+      "ok": true,
+      "type": "network.updated",
+      "network": {
+        "mode": "deny",
+        "allow": [
+
+        ],
+        "inbound": "boat-only",
+        "inboundAllow": [
+          "192.0.43.7"
+        ],
+        "httpsAllow": [
+          "192.0.43.8"
+        ],
+        "status": "enforced",
+        "updatedAt": "2026-11-23T12:00:00Z"
+      }
+    }
+  ],
+  "SSHKey": [
+    {
+      "ok": true,
+      "type": "ssh_key.configured",
+      "success": true,
+      "machineIp": "203.0.113.10",
+      "sshUser": "user"
+    }
+  ],
+  "OpenTerminal": [
+    {
+      "ok": true,
+      "type": "terminal.ticket",
+      "sessionId": "0f5e1b7a-3c2d-4e8f-9a10-b2c3d4e5f607",
+      "url": "wss://boat.dev/api/v1/sandboxes/bx_1a2b3c4d/terminal/socket",
+      "ticket": "redacted",
+      "expiresAt": "2026-12-05T10:01:00.000Z"
+    }
+  ]
+}
