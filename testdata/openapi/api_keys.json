@@ -1,0 +1,97 @@
+{
+  "APIKeys": [
+    {
+      "ok": true,
+      "type": "api_key.list",
+      "apiKeys": [
+        {
+          "id": "sak_123",
+          "name": "Production worker",
+          "credentialLane": "scoped-v1",
+          "keyPrefix": "boat_live",
+          "keyLastFour": "9abc",
+          "sandboxId": null,
+          "createdAt": "2026-05-31T12:00:00Z",
+          "lastUsedAt": null,
+          "usage": {
+            "requests": 1842,
+            "windowDays": 30
+          },
+          "resources": {
+            "total": 3,
+            "sandboxes": 2,
+            "agents": 1
+          },
+          "expiresAt": "2026-11-21T12:00:00Z",
+          "expired": false,
+          "expiringSoon": false,
+          "scope": {
+            "actions": [
+              "*"
+            ],
+            "sandboxes": "*",
+            "environments": "*",
+            "grandfathered": false
+          }
+        }
+      ],
+      "catalog": {
+        "actions": [
+          "sandbox.read",
+          "exec",
+          "*"
+        ],
+        "presets": {
+          "read-only": [
+            "sandbox.read",
+            "file.read",
+            "snapshot.read",
+            "environment.read",
+            "account.read"
+          ]
+        },
+        "defaultTtl": "30d",
+        "maxTtl": "365d",
+        "scopedCreationEnabled": true
+      }
+    }
+  ],
+  "APIKeyUsage": [
+    {
+      "ok": true,
+      "type": "api_key.usage",
+      "id": "sak_123",
+      "name": "Production worker",
+      "keyPrefix": "boat_live",
+      "keyLastFour": "9abc",
+      "sandboxId": null,
+      "createdAt": "2026-05-31T12:00:00Z",
+      "lastUsedAt": "2026-08-25T09:30:00Z",
+      "usage": {
+        "requests": 1842,
+        "windowDays": 30
+      },
+      "resources": {
+        "total": 2,
+        "sandboxes": 1,
+        "agents": 1
+      },
+      "createdResources": [
+        {
+          "kind": "sandbox",
+          "id": "bx_123",
+          "name": "CI build",
+          "state": "ready",
+          "createdAt": "2026-08-24T14:00:00Z"
+        },
+        {
+          "kind": "agent",
+          "id": "agent_456",
+          "name": "Review",
+          "state": "idle",
+          "createdAt": "2026-08-23T12:00:00Z"
+        }
+      ]
+    }
+  ]
+}
