@@ -1,0 +1,70 @@
+{
+  "Secrets": [
+    {
+      "ok": true,
+      "type": "secrets.info",
+      "environmentId": "env_123",
+      "envContents": "OPENAI_API_KEY=sk-...\n",
+      "secretFiles": [
+        {
+          "path": ".config/service-account.json",
+          "contents": "{\"type\":\"service_account\"}"
+        }
+      ]
+    }
+  ],
+  "UpdateSecrets": [
+    {
+      "ok": true,
+      "type": "secrets.updated",
+      "success": true,
+      "environmentId": "env_123",
+      "envContents": "OPENAI_API_KEY=sk-...\n",
+      "secretFiles": [
+
+      ],
+      "pushed": {
+        "updated": 2,
+        "failed": 0
+      }
+    }
+  ],
+  "Environments": [
+    {
+      "environments": [
+        {
+          "id": "8f1c2d3e-0000-4000-8000-000000000001",
+          "name": "default",
+          "isDefault": true,
+          "latestVersionId": "8f1c2d3e-0000-4000-8000-0000000000a1",
+          "safeForThirdParties": false,
+          "passGithub": true,
+          "passSecrets": true,
+          "passSandboxCredentials": true,
+          "passAgentsCredentials": true,
+          "credentialProfileId": null,
+          "proxyAiCredentials": false,
+          "envContents": "OPENAI_API_KEY=sk-...\n",
+          "secretFiles": [
+
+          ],
+          "versions": [
+            {
+              "id": "8f1c2d3e-0000-4000-8000-0000000000a1",
+              "versionNumber": 1,
+              "sandboxCount": 3,
+              "createdAt": "2026-06-01T12:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "UpgradeEnvironment": [
+    {
+      "success": true,
+      "upgraded": 2,
+      "failed": 0
+    }
+  ]
+}
