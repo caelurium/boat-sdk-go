@@ -1,0 +1,37 @@
+{
+  "GetTelemetry": [
+    {
+      "ok": true,
+      "type": "telemetry.info",
+      "telemetry": {
+        "endpoint": "https://otlp.example.com",
+        "headers": [
+          "dd-api-key"
+        ],
+        "lastExportAt": "2026-10-09T12:00:00Z",
+        "lastError": null,
+        "createdAt": "2026-10-09T11:00:00Z"
+      }
+    }
+  ],
+  "SetTelemetry": [
+    {
+      "ok": true,
+      "type": "telemetry.updated",
+      "telemetry": {
+        "endpoint": "https://otlp.datadoghq.com",
+        "headers": [
+          "dd-api-key"
+        ],
+        "lastExportAt": null,
+        "lastError": null,
+        "createdAt": "2026-10-09T11:00:00Z"
+      },
+      "test": {
+        "ok": true,
+        "status": 202,
+        "message": null
+      }
+    }
+  ]
+}
