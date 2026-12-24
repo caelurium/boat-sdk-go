@@ -1,0 +1,160 @@
+{
+  "ListSnapshots": [
+    {
+      "ok": true,
+      "type": "snapshot.list",
+      "snapshots": [
+        {
+          "id": "7417be09-d419-4ae0-b3fc-7f04a5a71ef1",
+          "sandboxId": "bx_23456789",
+          "status": "completed",
+          "kind": "incremental",
+          "generation": 3,
+          "chainId": "4ced5b04-d2cb-4ec3-b127-3b3ed836cab5",
+          "createdAt": "2026-06-24T06:24:00Z",
+          "completedAt": "2026-06-24T06:24:50Z",
+          "sizeBytes": 18874368,
+          "fileCount": 6781
+        }
+      ],
+      "pageInfo": {
+        "nextCursor": null,
+        "hasMore": false,
+        "limit": 50
+      }
+    }
+  ],
+  "GetLatestSandboxSnapshot": [
+    {
+      "ok": true,
+      "type": "snapshot.latest",
+      "snapshot": {
+        "id": "7417be09-d419-4ae0-b3fc-7f04a5a71ef1",
+        "sandboxId": "bx_23456789",
+        "status": "completed",
+        "kind": "incremental",
+        "generation": 3,
+        "chainId": "4ced5b04-d2cb-4ec3-b127-3b3ed836cab5",
+        "createdAt": "2026-06-24T06:24:00Z",
+        "completedAt": "2026-06-24T06:24:50Z",
+        "sizeBytes": 18874368,
+        "fileCount": 6781
+      }
+    },
+    {
+      "ok": true,
+      "type": "snapshot.latest",
+      "snapshot": null
+    }
+  ],
+  "GetSnapshotTree": [
+    {
+      "ok": true,
+      "type": "snapshot.tree",
+      "snapshotId": "7417be09-d419-4ae0-b3fc-7f04a5a71ef1",
+      "sandboxId": "bx_23456789",
+      "generation": 3,
+      "treeAvailable": true,
+      "truncated": false,
+      "fileCount": 6781,
+      "totalSizeBytes": 458291,
+      "entries": [
+        {
+          "path": "src",
+          "kind": "dir"
+        },
+        {
+          "path": "src/main.ts",
+          "kind": "file",
+          "size": 1024
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "type": "snapshot.tree",
+      "snapshotId": "7417be09-d419-4ae0-b3fc-7f04a5a71ef1",
+      "sandboxId": "bx_23456789",
+      "generation": 0,
+      "treeAvailable": false,
+      "truncated": false,
+      "fileCount": 0,
+      "totalSizeBytes": 0,
+      "entries": [
+
+      ],
+      "reason": "legacy_snapshot"
+    }
+  ],
+  "CompareSnapshots": [
+    {
+      "ok": true,
+      "type": "snapshot.compare",
+      "snapshotId": "7417be09-d419-4ae0-b3fc-7f04a5a71ef1",
+      "sandboxId": "bx_23456789",
+      "older": {
+        "snapshotId": "2db50582-716c-424c-817e-9495484f88dd",
+        "takenAt": "2026-12-01T10:00:00.000Z"
+      },
+      "newer": {
+        "snapshotId": "7417be09-d419-4ae0-b3fc-7f04a5a71ef1",
+        "takenAt": "2026-12-01T11:00:00.000Z"
+      },
+      "available": true,
+      "truncated": false,
+      "counts": {
+        "added": 1,
+        "removed": 1,
+        "modified": 1
+      },
+      "changes": [
+        {
+          "path": "src/main.ts",
+          "kind": "file",
+          "status": "modified",
+          "size": 1100,
+          "previousSize": 1024
+        },
+        {
+          "path": "src/new.ts",
+          "kind": "file",
+          "status": "added",
+          "size": 312
+        },
+        {
+          "path": "tmp/old.log",
+          "kind": "file",
+          "status": "removed",
+          "previousSize": 4096
+        }
+      ]
+    }
+  ],
+  "GetSnapshotDownload": [
+    {
+      "ok": true,
+      "type": "snapshot.download",
+      "snapshotId": "7417be09-d419-4ae0-b3fc-7f04a5a71ef1",
+      "sandboxId": "bx_23456789",
+      "kind": "incremental",
+      "generation": 3,
+      "expiresInSeconds": 3600,
+      "reconstruct": "Download every chunk. For each snapshot in ascending generation, concat its chunks by chunkIndex and pipe through `zstd -d | tar -x`.",
+      "inventory": {
+        "r2Key": "chains/4ced5b04/inventory-3.json.zst",
+        "signedUrl": "https://r2.example/chains/4ced5b04/inventory-3.json.zst?sig=redacted"
+      },
+      "chunks": [
+        {
+          "snapshotId": "2db50582-716c-424c-817e-9495484f88dd",
+          "generation": 0,
+          "chunkIndex": 0,
+          "r2Key": "chains/4ced5b04/snapshots/2db50582/chunks/00.tar.zst",
+          "sizeBytes": 209715200,
+          "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+          "signedUrl": "https://r2.example/chains/4ced5b04/snapshots/2db50582/chunks/00.tar.zst?sig=redacted"
+        }
+      ]
+    }
+  ]
+}
