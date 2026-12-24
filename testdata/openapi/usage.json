@@ -1,0 +1,257 @@
+{
+  "UsageByLabel": [
+    {
+      "ok": true,
+      "type": "usage.by_label",
+      "groupBy": "label:run",
+      "since": "2026-12-01T00:00:00.000Z",
+      "until": "2026-12-06T12:00:00.000Z",
+      "secondsPerDollar": 100000,
+      "groups": [
+        {
+          "value": "r2",
+          "sandboxes": 310,
+          "seconds": 1785600,
+          "dollars": 17.856,
+          "hours": 496
+        },
+        {
+          "value": "r1",
+          "sandboxes": 120,
+          "seconds": 691200,
+          "dollars": 6.912,
+          "hours": 192
+        },
+        {
+          "value": null,
+          "sandboxes": 2,
+          "seconds": 7200,
+          "dollars": 0.072,
+          "hours": 2
+        }
+      ],
+      "total": {
+        "sandboxes": 432,
+        "seconds": 2484000,
+        "dollars": 24.84,
+        "hours": 690
+      },
+      "hasMore": false
+    }
+  ],
+  "SandboxActivity": [
+    {
+      "ok": true,
+      "type": "sandbox.activity",
+      "timeZone": "Europe/Berlin",
+      "since": "2026-11-21T23:00:00.000Z",
+      "until": "2026-12-05T09:30:00.000Z",
+      "ran": 31,
+      "runSeconds": 1162800,
+      "hours": [
+        {
+          "at": "2026-11-21T23:00:00.000Z",
+          "running": 2
+        },
+        {
+          "at": "2026-11-22T00:00:00.000Z",
+          "running": 3
+        }
+      ],
+      "days": [
+        {
+          "date": "2026-11-22",
+          "at": "2026-11-21T23:00:00.000Z",
+          "ran": 14,
+          "running": 1
+        },
+        {
+          "date": "2026-11-23",
+          "at": "2026-11-22T23:00:00.000Z",
+          "ran": 9,
+          "running": 0
+        }
+      ]
+    }
+  ],
+  "SandboxCosts": [
+    {
+      "ok": true,
+      "type": "sandbox.costs",
+      "since": "2026-12-01T00:00:00.000Z",
+      "until": "2026-12-05T09:30:00.000Z",
+      "seconds": 2520000,
+      "dollars": 25.2,
+      "sandboxes": [
+
+      ],
+      "others": {
+        "count": 0,
+        "seconds": 0,
+        "dollars": 0
+      },
+      "deleted": {
+        "count": 37,
+        "seconds": 2520000,
+        "dollars": 25.2
+      }
+    }
+  ],
+  "AgentActivity": [
+    {
+      "ok": true,
+      "type": "agent.activity",
+      "since": "2026-11-05T09:30:00.000Z",
+      "harnesses": [
+        {
+          "harness": "claude-code",
+          "working": 1,
+          "sandboxes": 6,
+          "prompts": 112,
+          "lastUsedAt": "2026-12-05T09:28:10.000Z"
+        },
+        {
+          "harness": "codex",
+          "working": 0,
+          "sandboxes": 2,
+          "prompts": 9,
+          "lastUsedAt": "2026-12-01T16:02:44.000Z"
+        }
+      ],
+      "working": [
+        {
+          "sandboxId": "bx_k3m9q2wz",
+          "sandboxName": "checkout-fix",
+          "harness": "claude-code",
+          "promptId": "7b1e9c2a-4f0d-4c55-9a8e-2f6b1d3c4e5f",
+          "prompt": "Fix the flaky coupon test in checkout",
+          "startedAt": "2026-12-05T09:28:10.000Z"
+        }
+      ]
+    }
+  ],
+  "Spend": [
+    {
+      "ok": true,
+      "type": "spend.info",
+      "since": "2026-11-18T00:00:00.000Z",
+      "until": "2026-12-05T09:30:00.000Z",
+      "seconds": 9360000,
+      "dollars": 93.6,
+      "creators": [
+        {
+          "kind": "ci",
+          "id": "acme/api",
+          "name": "acme/api",
+          "sandboxes": 412,
+          "seconds": 5400000,
+          "dollars": 54
+        },
+        {
+          "kind": "api_key",
+          "id": "sak_123",
+          "name": "Production worker",
+          "sandboxes": 37,
+          "seconds": 2520000,
+          "dollars": 25.2
+        },
+        {
+          "kind": "member",
+          "id": "usr_9",
+          "name": "Ana",
+          "sandboxes": 4,
+          "seconds": 1440000,
+          "dollars": 14.4
+        }
+      ]
+    }
+  ],
+  "Usage": [
+    {
+      "ok": true,
+      "type": "sandbox.usage",
+      "sandboxId": "bx_23456789",
+      "sandboxType": "default",
+      "billingMultiplier": 1,
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-09-14T09:30:00.000Z",
+      "seconds": 4980,
+      "dollars": 0.0498,
+      "secondsPerDollar": 100000,
+      "running": false,
+      "labels": {
+        "run": "r1"
+      },
+      "deletedAt": null,
+      "peakMemoryBytes": 3221225472,
+      "peakCpu": 97.4,
+      "oomKills": 0
+    }
+  ],
+  "SandboxPeriods": [
+    {
+      "ok": true,
+      "type": "sandbox.periods",
+      "sandboxId": "bx_23456789",
+      "since": "2026-11-21T00:00:00.000Z",
+      "until": "2026-12-05T09:30:00.000Z",
+      "periods": [
+        {
+          "start": "2026-12-05T08:02:11.000Z",
+          "end": null,
+          "first": false,
+          "stop": null
+        },
+        {
+          "start": "2026-12-04T13:40:00.000Z",
+          "end": "2026-12-04T17:12:09.000Z",
+          "first": false,
+          "stop": {
+            "id": "stop_3f9a1c2e7b4d5a60",
+            "requestedAt": "2026-12-04T17:11:58.000Z"
+          }
+        }
+      ],
+      "hasMore": false
+    }
+  ],
+  "Metrics": [
+    {
+      "ok": true,
+      "type": "sandbox.metrics",
+      "range": "1h",
+      "series": [
+        {
+          "ts": 1796558400000,
+          "cpuPct": 12.5,
+          "memPct": 31.2,
+          "diskPct": 18.4,
+          "ioPct": 0,
+          "memUsedMB": 2496,
+          "memTotalMB": 7940,
+          "diskUsedGB": 9.2,
+          "diskTotalGB": 50
+        }
+      ],
+      "current": {
+        "ts": 1796558400000,
+        "cpuPct": 12.5,
+        "memPct": 31.2,
+        "diskPct": 18.4,
+        "ioPct": 0,
+        "memUsedMB": 2496,
+        "memTotalMB": 7940,
+        "diskUsedGB": 9.2,
+        "diskTotalGB": 50
+      },
+      "processes": [
+        {
+          "pid": 4121,
+          "name": "python3",
+          "cpuPercent": 48.1,
+          "memoryMB": 1930
+        }
+      ]
+    }
+  ]
+}
