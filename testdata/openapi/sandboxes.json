@@ -1,0 +1,111 @@
+{
+  "Sandboxes": [
+    {
+      "ok": true,
+      "type": "sandbox.list",
+      "sandboxes": [
+        {
+          "id": "bx_23456789",
+          "name": "Sandbox 2026-05-31 12:00",
+          "state": "idle",
+          "url": "https://machine.on.boat.dev",
+          "ip": "203.0.113.10",
+          "createdAt": "2026-05-31T12:00:00Z",
+          "updatedAt": "2026-05-31T12:05:00Z",
+          "archiveAfter": "2026-05-31T13:00:00Z",
+          "desktopAvailable": true,
+          "desktopUrl": "https://desktop.example/stream.html?token=redacted",
+          "snapshotAvailable": false,
+          "snapshotCompletedAt": null
+        }
+      ]
+    }
+  ],
+  "Create": [
+    {
+      "ok": true,
+      "type": "sandbox.created",
+      "status": "provisioning",
+      "ttlSeconds": 3600,
+      "sandbox": {
+        "id": "bx_23456789",
+        "name": "Sandbox 2026-05-31 12:00",
+        "state": "provisioning",
+        "url": null,
+        "ip": null,
+        "createdAt": "2026-05-31T12:00:00Z",
+        "updatedAt": "2026-05-31T12:00:00Z",
+        "archiveAfter": "2026-05-31T13:00:00Z",
+        "desktopAvailable": false,
+        "desktopUrl": null,
+        "snapshotAvailable": false,
+        "snapshotCompletedAt": null
+      }
+    }
+  ],
+  "Get": [
+    {
+      "ok": true,
+      "type": "sandbox.info",
+      "sandbox": {
+        "id": "bx_23456789",
+        "name": "Sandbox 2026-05-31 12:00",
+        "state": "idle",
+        "url": "https://machine.on.boat.dev",
+        "ip": "203.0.113.10",
+        "createdAt": "2026-05-31T12:00:00Z",
+        "updatedAt": "2026-05-31T12:05:00Z",
+        "archiveAfter": "2026-05-31T13:00:00Z",
+        "desktopAvailable": true,
+        "desktopUrl": "https://desktop.example/stream.html?token=redacted",
+        "snapshotAvailable": false,
+        "snapshotCompletedAt": null
+      }
+    }
+  ],
+  "Stop": [
+    {
+      "ok": true,
+      "type": "sandbox.stopping",
+      "id": "bx_23456789",
+      "status": "archiving",
+      "sandbox": {
+        "id": "bx_23456789",
+        "name": "Sandbox 2026-05-31 12:00",
+        "state": "archiving",
+        "desktopAvailable": true,
+        "snapshotAvailable": false
+      }
+    }
+  ],
+  "Resume": [
+    {
+      "ok": true,
+      "type": "sandbox.resuming",
+      "id": "bx_23456789",
+      "status": "resuming",
+      "sandbox": {
+        "id": "bx_23456789",
+        "name": "Sandbox 2026-05-31 12:00",
+        "state": "provisioning",
+        "desktopAvailable": false,
+        "snapshotAvailable": true
+      }
+    }
+  ],
+  "Fork": [
+    {
+      "ok": true,
+      "type": "sandbox.forking",
+      "id": "bx_abcdef23",
+      "status": "forking",
+      "sandbox": {
+        "id": "bx_abcdef23",
+        "name": "Sandbox fork",
+        "state": "provisioning",
+        "desktopAvailable": false,
+        "snapshotAvailable": false
+      }
+    }
+  ]
+}
