@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0](https://github.com/caelurium/boat-sdk-go/compare/v1.2.0...v1.3.0)
+
+### Features
+
+- **oauth:** support confidential clients with HTTPS callbacks
+
 ## [1.2.0](https://github.com/caelurium/boat-sdk-go/compare/v1.1.0...v1.2.0)
 
 ### Features
