@@ -97,6 +97,8 @@ func call[T any](ctx context.Context, a API, e endpoint, body any) (*T, error) {
 		return nil, ErrInvalidResponse
 	}
 	switch out := any(result).(type) {
+	case *api.EventsResponse:
+		out.ETag = resp.Header.Get("ETag")
 	case *api.CreateSandboxResponse:
 		out.RateLimit, out.RateLimitPolicy = resp.Header.Get("RateLimit"), resp.Header.Get("RateLimit-Policy")
 	case *api.SandboxActionResponse:
