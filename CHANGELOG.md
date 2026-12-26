@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/caelurium/boat-sdk-go/compare/v1.1.0...v1.2.0)
+
+### Features
+
+- **snapshots:** support saved snapshots, shares and ticket downloads
+- **files:** add file operations, binary helpers and artifact downloads
+- **agents:** expose prompts, event polling and live conversations
+- **commands:** support detached execution and incremental output
+- **environments:** support scoped environments, secrets and upgrades
+- **repositories:** add repository selection and CI jobs
+- **credentials:** support credential profiles and AI settings
+- **events:** manage telemetry and verify lifecycle webhooks
+
 ## [1.1.0](https://github.com/caelurium/boat-sdk-go/compare/v1.0.0...v1.1.0)
 
 ### Features
