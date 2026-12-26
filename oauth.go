@@ -15,13 +15,31 @@ import (
 	"time"
 )
 
-// OAuth is a discovered public client. It never sends a client secret.
+// OAuth is a discovered public or confidential client.
 type OAuth struct {
 	transport                          Transport
 	clientID, authorize, token, revoke string
+	secret                             string
 }
 
-// Discover retrieves Boat's OAuth metadata and pins every endpoint to its issuer.
+func (OAuth) String() string   { return "[private OAuth client]" }
+func (OAuth) GoString() string { return "[private OAuth client]" }
+
+// DiscoverConfidential sets up a server-side client. The secret is sent only
+// to the token endpoint for code exchange and refresh. Use Discover on devices.
+func DiscoverConfidential(ctx context.Context, clientID, secret string, transport Transport) (*OAuth, error) {
+	if strings.TrimSpace(secret) == "" {
+		return nil, errors.New("boat: missing client secret")
+	}
+	o, err := Discover(ctx, clientID, transport)
+	if err != nil {
+		return nil, err
+	}
+	o.secret = secret
+	return o, nil
+}
+
+// Discover configures a public client and pins every endpoint to Boat's issuer.
 func Discover(ctx context.Context, clientID string, transport Transport) (*OAuth, error) {
 	if strings.TrimSpace(clientID) == "" {
 		return nil, errors.New("boat: missing client ID")
@@ -48,7 +66,7 @@ func Discover(ctx context.Context, clientID string, transport Transport) (*OAuth
 			return nil, ErrInvalidResponse
 		}
 	}
-	return &OAuth{transport, clientID, meta.Authorize, meta.Token, meta.Revoke}, nil
+	return &OAuth{transport: transport, clientID: clientID, authorize: meta.Authorize, token: meta.Token, revoke: meta.Revoke}, nil
 }
 
 // Authorization is a single sign-in attempt. Keep it private to the initiating session.
@@ -64,11 +82,11 @@ func randomString() string {
 	return base64.RawURLEncoding.EncodeToString(b[:])
 }
 
-// Begin prepares S256 PKCE. Register an HTTPS or http://localhost callback.
+// Begin prepares S256 PKCE. Public clients may use http://localhost instead of HTTPS.
 func (o *OAuth) Begin(redirect string, scopes ...string) (*Authorization, error) {
 	u, err := url.Parse(redirect)
 	if err != nil || u.Hostname() == "" || u.User != nil || strings.Contains(redirect, "#") ||
-		u.Scheme != "https" && (u.Scheme != "http" || u.Hostname() != "localhost") {
+		u.Scheme != "https" && (o.secret != "" || u.Scheme != "http" || u.Hostname() != "localhost") {
 		return nil, errors.New("boat: invalid redirect URI")
 	}
 	query, err := url.ParseQuery(u.RawQuery)
@@ -169,6 +187,9 @@ func (o *OAuth) post(ctx context.Context, endpoint string, form url.Values, out 
 
 func (o *OAuth) grant(ctx context.Context, form url.Values) (Tokens, error) {
 	form.Set("client_id", o.clientID)
+	if o.secret != "" {
+		form.Set("client_secret", o.secret)
+	}
 	var wire struct {
 		Access  string  `json:"access_token"`
 		Refresh string  `json:"refresh_token"`
