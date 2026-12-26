@@ -1,0 +1,140 @@
+{
+  "Prompt": [
+    {
+      "ok": true,
+      "type": "prompt.queued",
+      "id": "bx_23456789",
+      "promptId": "prompt_123",
+      "conversationId": "8f1c2b7a-3d4e-4f5a-9b0c-1d2e3f4a5b6c",
+      "promptRun": {
+        "id": "prompt_123",
+        "promptId": "prompt_123",
+        "sandboxId": "bx_23456789",
+        "status": "queued",
+        "done": false,
+        "conversationId": "8f1c2b7a-3d4e-4f5a-9b0c-1d2e3f4a5b6c"
+      },
+      "status": "queued",
+      "provider": "codex",
+      "model": "gpt-5.4",
+      "reasoningEffort": "medium",
+      "fast": false
+    }
+  ],
+  "Events": [
+    {
+      "ok": true,
+      "type": "events.list",
+      "id": "bx_23456789",
+      "events": [
+        {
+          "id": "prompt_123",
+          "type": "prompt",
+          "timestamp": 1780347055370,
+          "taskId": "prompt_123",
+          "data": {
+            "prompt": "Run tests and summarize failures.",
+            "status": "running",
+            "is_reverted": false
+          }
+        },
+        {
+          "id": "response_123-tools",
+          "type": "response",
+          "timestamp": 1780347063427,
+          "taskId": "prompt_123",
+          "data": {
+            "content": "",
+            "model": "gpt-5.4",
+            "tools": [
+              {
+                "use": {
+                  "id": "call_123",
+                  "type": "tool_use",
+                  "name": "Bash",
+                  "input": {
+                    "command": "npm test"
+                  }
+                },
+                "result": {
+                  "type": "tool_result",
+                  "tool_use_id": "call_123",
+                  "is_error": false,
+                  "content": "{\"exitCode\":0}"
+                }
+              }
+            ],
+            "is_reverted": false
+          }
+        },
+        {
+          "id": "response_123",
+          "type": "response",
+          "timestamp": 1780347065650,
+          "taskId": "prompt_123",
+          "data": {
+            "content": "Tests passed.",
+            "model": "gpt-5.4",
+            "is_reverted": false
+          }
+        }
+      ],
+      "pageInfo": {
+        "nextCursor": null,
+        "hasMore": false,
+        "limit": 100
+      }
+    }
+  ],
+  "Conversations": [
+    {
+      "ok": true,
+      "type": "conversation.list",
+      "id": "bx_23456789",
+      "conversations": [
+        {
+          "id": "8f1c2b7a-3d4e-4f5a-9b0c-1d2e3f4a5b6c",
+          "createdAt": "2026-09-08T10:05:00.000Z",
+          "lastPromptAt": "2026-09-08T10:05:00.000Z",
+          "prompts": 1,
+          "running": true,
+          "lastHarness": "pi",
+          "lastModel": "claude-sonnet-5",
+          "lastPromptPreview": "Investigate the flaky CI job",
+          "current": true
+        },
+        {
+          "id": "2c0d9e4b-7a1f-4c3e-8b5d-6e7f8a9b0c1d",
+          "createdAt": "2026-09-08T09:40:00.000Z",
+          "lastPromptAt": "2026-09-08T10:03:00.000Z",
+          "prompts": 2,
+          "running": false,
+          "lastHarness": "claude",
+          "lastModel": "claude-opus-4-8",
+          "lastPromptPreview": "Now add tests",
+          "current": false
+        }
+      ]
+    }
+  ],
+  "Steer": [
+    {
+      "ok": true,
+      "type": "prompt.steered",
+      "id": "bx_23456789",
+      "conversationId": "8f1c2b7a-3d4e-4f5a-9b0c-1d2e3f4a5b6c",
+      "promptId": "prompt_456",
+      "native": true,
+      "mode": "native",
+      "status": "steered"
+    }
+  ],
+  "Interrupt": [
+    {
+      "ok": true,
+      "type": "sandbox.interrupted",
+      "id": "bx_23456789",
+      "status": "interrupted"
+    }
+  ]
+}
