@@ -30,6 +30,58 @@ func (m mockHTTP) RoundTrip(r *http.Request) (*http.Response, error) {
 const metadata = `{"issuer":"https://boat.dev","authorization_endpoint":"https://boat.dev/auth","token_endpoint":"https://boat.dev/token","revocation_endpoint":"https://boat.dev/revoke"}`
 const grant = `{"access_token":"new-access","refresh_token":"new-refresh","expires_in":3600,"token_type":"Bearer","scope":"sandbox.read sandbox.delete"}`
 
+func TestConfidentialClient(t *testing.T) {
+	const secret = "server-only"
+	var grants []string
+	transport := Transport{mockHTTP(func(w http.ResponseWriter, r *http.Request) {
+		if strings.Contains(r.URL.String(), secret) {
+			t.Fatal("secret in URL")
+		}
+		switch r.URL.Path {
+		case "/.well-known/oauth-authorization-server":
+			_, _ = fmt.Fprint(w, metadata)
+		case "/token":
+			if r.PostFormValue("client_secret") != secret || r.PostFormValue("client_id") != "app" {
+				t.Fatal("missing client authentication")
+			}
+			grants = append(grants, r.PostFormValue("grant_type"))
+			_, _ = fmt.Fprint(w, strings.Replace(grant, "new-refresh", fmt.Sprintf("rotated-%d", len(grants)), 1))
+		case "/revoke":
+			if r.PostFormValue("token") != "rotated-2" || r.PostForm.Has("client_secret") {
+				t.Fatal("incorrect revocation form")
+			}
+		default:
+			t.Fatal(r.URL.Path)
+		}
+	})}
+	ctx := t.Context()
+	o, err := DiscoverConfidential(ctx, "app", secret, transport)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := o.Begin("http://localhost/callback"); err == nil {
+		t.Fatal("accepted non-HTTPS callback")
+	}
+	a, err := o.Begin("https://example.org/callback", "sandbox.read")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(a.URL()+fmt.Sprintf("%+v %#v", o, o), secret) {
+		t.Fatal("exposed client secret")
+	}
+	pair, err := a.Exchange(ctx, "https://example.org/callback?code=one&iss=https://boat.dev&state="+a.state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pair, err = o.Refresh(ctx, pair.RefreshToken)
+	if err != nil || strings.Join(grants, ",") != "authorization_code,refresh_token" {
+		t.Fatal(grants, err)
+	}
+	if err := o.Revoke(ctx, pair.RefreshToken); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func discover(t *testing.T, next http.HandlerFunc) *OAuth {
 	t.Helper()
 	o, err := Discover(t.Context(), "public", Transport{mockHTTP(func(w http.ResponseWriter, r *http.Request) {

@@ -4,12 +4,46 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"time"
 
 	boat "github.com/caelurium/boat-sdk-go"
+	"github.com/caelurium/boat-sdk-go/api"
 )
+
+func ExampleAPI_StreamCommand() {
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	client := &boat.Client{Tokens: boat.StaticToken("example-only")}
+	stream, err := client.API().StreamCommand(ctx, "bx_23456789", api.CommandRequest{
+		Command: "go version", TimeoutSeconds: new(15),
+	})
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	defer func() { _ = stream.Close() }()
+	for {
+		frame, err := stream.Next()
+		if errors.Is(err, io.EOF) {
+			return
+		}
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
+		switch frame.Type {
+		case "stdout", "stderr":
+			fmt.Print(frame.Data)
+		case "exit":
+			fmt.Println("success:", frame.Success)
+		case "error":
+			fmt.Println("command stream failed")
+		}
+	}
+}
 
 // A desktop app supplies its own browser launcher and secure token store.
 // Pass a context with a sign-in deadline.

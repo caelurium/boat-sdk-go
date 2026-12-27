@@ -69,6 +69,10 @@ an ambiguous failure, a session stops refreshing. Boat allows repeating a
 lost refresh request only within one minute; later reuse can disconnect
 the grant. Sign in again on `invalid_grant` or when unsure.
 
+For a server-side OAuth app with an HTTPS callback, use
+`boat.DiscoverConfidential(ctx, clientID, secret, boat.Transport{})` and
+the same PKCE flow. Keep the secret on the server.
+
 ### VM operations
 
 See [Go examples](example_test.go) for provisioning, exec, network changes

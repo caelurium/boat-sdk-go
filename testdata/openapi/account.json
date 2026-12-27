@@ -1,0 +1,51 @@
+{
+  "Me": [
+    {
+      "ok": true,
+      "type": "user.info",
+      "user": {
+        "login": "octocat",
+        "email": "octocat@example.com",
+        "zeroDataRetention": false,
+        "zeroDataRetentionEnabledAt": null
+      }
+    }
+  ],
+  "ListOrganizations": [
+    {
+      "ok": true,
+      "type": "org.list",
+      "activeWalletChosen": true,
+      "orgs": [
+        {
+          "id": "4f1c2e0a-7b3d-4a6e-9c8b-2d5e1f0a3b7c",
+          "name": "Personal",
+          "type": "personal",
+          "role": "owner",
+          "memberCount": 1,
+          "active": false
+        },
+        {
+          "id": "team_583fd89e-6d29-4007-b48d-52477656cb0f",
+          "name": "acme",
+          "type": "org",
+          "role": "owner",
+          "memberCount": 3,
+          "subscriptionStatus": "active",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "SetActiveOrganization": [
+    {
+      "ok": true,
+      "type": "org.active_updated",
+      "active": {
+        "id": "team_583fd89e-6d29-4007-b48d-52477656cb0f",
+        "name": "acme",
+        "type": "org"
+      }
+    }
+  ]
+}

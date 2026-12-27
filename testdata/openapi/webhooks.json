@@ -1,0 +1,20 @@
+{
+  "CreateWebhook": [
+    {
+      "ok": true,
+      "type": "webhook.created",
+      "webhook": {
+        "id": "wh_0123456789abcdef01234567",
+        "name": "Production automation",
+        "url": "https://example.com/hooks/sandbox",
+        "events": [
+          "sandbox.ready",
+          "sandbox.error"
+        ],
+        "createdAt": "2026-08-11T12:00:00Z",
+        "updatedAt": "2026-08-11T12:00:00Z"
+      },
+      "secret": "whsec_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }
+  ]
+}
