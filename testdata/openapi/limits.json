@@ -1,0 +1,104 @@
+{
+  "Limits": [
+    {
+      "ok": true,
+      "type": "limits.info",
+      "canStart": true,
+      "activeSandboxes": 1,
+      "activeStates": [
+        "provisioned",
+        "cloning",
+        "ready",
+        "idle",
+        "running"
+      ],
+      "sandboxPlanKey": "box_20",
+      "sandboxPlanDollars": 20,
+      "maxActiveSandboxes": 100,
+      "maxCreationRequestsPerMinute": 10,
+      "maxCreationRequestsPerDay": null,
+      "startLimits": {
+        "perMinute": 10,
+        "perHour": 50,
+        "perDay": 150
+      },
+      "starts": {
+        "unlimited": false,
+        "minute": {
+          "limit": 10,
+          "used": 3,
+          "remaining": 7
+        },
+        "hour": {
+          "limit": 50,
+          "used": 12,
+          "remaining": 38
+        },
+        "day": {
+          "limit": 150,
+          "used": 47,
+          "remaining": 103
+        }
+      },
+      "billingStatus": "active",
+      "wallet": {
+        "balanceDollars": 52.4
+      },
+      "planIncluded": {
+        "vmHours": 555.56,
+        "vmHoursRemaining": 312.7,
+        "periodEnd": "2026-11-01T00:00:00.000Z"
+      },
+      "overagePrices": {
+        "vmHourDollars": 0.036,
+        "savedSnapshotDayDollars": 0.0448,
+        "startBrackets": [
+          {
+            "aboveMultiple": 1,
+            "upToMultiple": 1.5,
+            "dollars": 0.03
+          },
+          {
+            "aboveMultiple": 1.5,
+            "upToMultiple": 2,
+            "dollars": 0.05
+          },
+          {
+            "aboveMultiple": 2,
+            "upToMultiple": 6,
+            "dollars": 0.07
+          }
+        ],
+        "startLimitMultiplier": 6,
+        "startMinuteLimitMultiplier": 3
+      },
+      "startLimitsWithWallet": {
+        "perMinute": 30,
+        "perHour": 150,
+        "perDay": 450
+      },
+      "machineTypes": [
+        {
+          "type": "small",
+          "available": true,
+          "reason": null
+        },
+        {
+          "type": "default",
+          "available": true,
+          "reason": null
+        },
+        {
+          "type": "large",
+          "available": true,
+          "reason": null
+        },
+        {
+          "type": "xlarge",
+          "available": false,
+          "reason": "needs the $250/month plan or higher"
+        }
+      ]
+    }
+  ]
+}
