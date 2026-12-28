@@ -1,0 +1,60 @@
+{
+  "GetAIProxy": [
+    {
+      "ok": true,
+      "type": "ai_proxy.info",
+      "success": true,
+      "accountId": "usr_123",
+      "org": false,
+      "enabled": true,
+      "enabledAt": "2026-10-09T08:00:00Z",
+      "pricing": {
+        "dailyDollars": 0,
+        "dollarsPer1000Requests": 0
+      },
+      "proxyUrl": "https://boat.dev/api/aiproxy"
+    }
+  ],
+  "GetSandboxAIUsage": [
+    {
+      "ok": true,
+      "type": "sandbox.ai_usage",
+      "sandboxId": "bx_23456789",
+      "blocked": false,
+      "proxied": true,
+      "credentialProfileId": null,
+      "since": "2026-09-11",
+      "usage": [
+        {
+          "day": "2026-10-10",
+          "credential": "claude-subscription",
+          "model": "claude-sonnet-4-5",
+          "requests": 412,
+          "errors": 3,
+          "inputTokens": 51234,
+          "outputTokens": 80321,
+          "cacheReadTokens": 1203344,
+          "cacheWriteTokens": 90233
+        }
+      ],
+      "totals": {
+        "requests": 412,
+        "errors": 3,
+        "inputTokens": 51234,
+        "outputTokens": 80321,
+        "cacheReadTokens": 1203344,
+        "cacheWriteTokens": 90233
+      },
+      "dollars": 0.412
+    }
+  ],
+  "SetSandboxAIAccess": [
+    {
+      "ok": true,
+      "type": "sandbox.ai_access_updated",
+      "success": true,
+      "sandboxId": "bx_23456789",
+      "blocked": true
+    }
+  ]
+}

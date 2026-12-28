@@ -1,0 +1,77 @@
+{
+  "Repos": [
+    {
+      "ok": true,
+      "type": "repos.list",
+      "environmentId": "env_123",
+      "installations": [
+        {
+          "type": "Organization",
+          "accountLogin": "acme",
+          "accountAvatarUrl": "https://github.com/acme.png",
+          "repositories": [
+            {
+              "id": 123456,
+              "databaseId": "repo_org_123456",
+              "name": "web",
+              "fullName": "acme/web",
+              "description": "Marketing site",
+              "url": "https://github.com/acme/web",
+              "private": true,
+              "permissions": "admin",
+              "pushedAt": "2026-05-31T12:00:00Z"
+            }
+          ]
+        }
+      ],
+      "selectedRepositories": [
+        {
+          "id": 123456,
+          "databaseId": "repo_org_123456",
+          "name": "web",
+          "fullName": "acme/web",
+          "private": true,
+          "permissions": "admin",
+          "pushedAt": "2026-05-31T12:00:00Z",
+          "baseBranch": "dev",
+          "setupRoutineId": null,
+          "setupScript": "",
+          "setupBlocking": false
+        }
+      ]
+    }
+  ],
+  "SelectRepo": [
+    {
+      "ok": true,
+      "type": "repos.updated",
+      "success": true,
+      "environmentId": "env_123",
+      "selectedRepositories": [
+        {
+          "databaseId": "repo_org_123456",
+          "name": "web",
+          "fullName": "acme/web",
+          "baseBranch": "dev",
+          "setupRoutineId": null,
+          "setupScript": "",
+          "setupBlocking": false
+        }
+      ]
+    }
+  ],
+  "RepoBranches": [
+    {
+      "ok": true,
+      "type": "repo.branches",
+      "success": true,
+      "branches": [
+        {
+          "name": "main",
+          "sha": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "protected": true
+        }
+      ]
+    }
+  ]
+}
